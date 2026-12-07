@@ -7,6 +7,9 @@ using UnityEngine.EventSystems;
 
 public class DialogueManager : MonoBehaviour
 {
+    [Header("Params")]
+    [SerializeField] private float typingSpeed = 0.04f;
+
     [Header("Dialogue UI")]
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TextMeshProUGUI dialogueText;
@@ -20,7 +23,9 @@ public class DialogueManager : MonoBehaviour
 
 
     private Story currentStory;
-     public bool dialogueIsPlaying { get; private set; }
+    public bool dialogueIsPlaying { get; private set; }
+    
+    private Coroutine displayLineCoroutine;
     private static DialogueManager instance;
 
     private const string SPEAKER_TAG ="speaker";
@@ -29,16 +34,17 @@ public class DialogueManager : MonoBehaviour
 
 
     private void Awake()
-{
-    if (instance != null)
     {
-        Destroy(gameObject); // Destroy duplicate instances
-        return;
-    }
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
     instance = this;
-    DontDestroyOnLoad(transform.root.gameObject); // Ensure the whole Managers object persists
-}
+    DontDestroyOnLoad(transform.root.gameObject);
+    }
+    
 
     public static DialogueManager GetInstance()
     {
@@ -68,7 +74,8 @@ public class DialogueManager : MonoBehaviour
         return;
        }
 
-       if (InputManager.GetInstance().GetSubmitPressed())
+       // While choices are showing, the choice buttons handle input instead
+       if (currentStory.currentChoices.Count == 0 && InputManager.GetInstance().GetSubmitPressed())
        {
             ContinueStory();
        }
@@ -100,7 +107,11 @@ public class DialogueManager : MonoBehaviour
     {
           if (currentStory.canContinue)
         {
-            dialogueText.text = currentStory.Continue();
+            if (displayLineCoroutine !=null)
+            {
+                StopCoroutine(displayLineCoroutine);
+            }
+            displayLineCoroutine = StartCoroutine(Displayline(currentStory.Continue()));
             DisplayChoices();
             HandleTags(currentStory.currentTags);
         }
@@ -110,6 +121,18 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
+    private IEnumerator Displayline(string line)
+    {
+        dialogueText.text = "";
+
+        foreach (char letter in line.ToCharArray())
+        {
+            dialogueText.text += letter;
+            yield return new WaitForSeconds(typingSpeed);
+        }
+    }
+
+
     private void HandleTags(List<string> currentTags)
     {
         foreach(string tag in currentTags)
@@ -118,6 +141,7 @@ public class DialogueManager : MonoBehaviour
             if(splitTag.Length !=2)
             {
                 Debug.LogError("Tag could not be appropriately parsed: " + tag);
+                continue;
             }
             string tagKey = splitTag[0].Trim();
             string tagValue = splitTag[1].Trim();
@@ -175,6 +199,14 @@ public class DialogueManager : MonoBehaviour
 
     public void MakeChoice(int choiceIndex)
     {
+        // Buttons stay clickable until the next line shows; ignore stale clicks
+        if (currentStory == null || choiceIndex < 0 || choiceIndex >= currentStory.currentChoices.Count)
+        {
+            return;
+        }
+
         currentStory.ChooseChoiceIndex(choiceIndex);
+        InputManager.GetInstance().GetSubmitPressed(); // consume the press that clicked the button
+        ContinueStory();
     }
 }

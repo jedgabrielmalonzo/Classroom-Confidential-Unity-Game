@@ -10,5 +10,5 @@ Your classamtes are in different rooms you can talk to them about your stolen de
 -> END
 
 ==Leave_him_be==
-...#speaker:Professor #portrait:professor_neutral #layout:right
+...#speaker:Professor #portrait:professor_neutral #layout:left
 -> END

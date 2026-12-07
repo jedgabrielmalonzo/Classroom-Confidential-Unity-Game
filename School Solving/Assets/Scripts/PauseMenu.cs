@@ -27,4 +27,9 @@ public class PauseMenu : MonoBehaviour
     SceneManager.LoadScene("Hallway");
     Time.timeScale = 1;
  }
+ public void Progression_Menu()
+ {
+    SceneManager.LoadScene("Progression Menu");
+    Time.timeScale = 0;
+ }
 }

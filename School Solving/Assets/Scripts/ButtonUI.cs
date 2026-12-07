@@ -5,43 +5,45 @@ using UnityEngine.SceneManagement;
 
 public class ButtonUI : MonoBehaviour
 {
-    public void LoadCanteen()
+     public void LoadDay1()
     {
-        SceneManager.LoadScene("Canteen");
+        SceneManager.LoadScene("Day1");
+    }
+    public void LoadDay2()
+    {
+        SceneManager.LoadScene("Day2");
+    }
+     public void LoadDay3()
+    {
+        SceneManager.LoadScene("Day3");
+    }
+     public void LoadDay4()
+    {
+        SceneManager.LoadScene("Day4");
+    }
+     public void LoadDay5()
+    {
+        SceneManager.LoadScene("Day5");
+    }
+     public void LoadDay6()
+    {
+        SceneManager.LoadScene("Day6");
+    }
+      public void LoadCutscene1()
+    {
+        SceneManager.LoadScene("Cutscene1");
+    }
+     public void Progression_Menu()
+    {
+        SceneManager.LoadScene("Progression Menu");
+    }
+      public void Credits()
+    {
+        SceneManager.LoadScene("Credits");
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
     }
 
-    public void LoadClinicScene()
-    {
-        SceneManager.LoadScene("Clinic Scene");
-    }
-
-    public void LoadComfortRoom()
-    {
-        SceneManager.LoadScene("Comfort Room");
-    }
-
-    public void LoadLibrary()
-    {
-        SceneManager.LoadScene("Library");
-    }
-
-    public void LoadMainClassroom()
-    {
-        SceneManager.LoadScene("Main Classroom");
-    }
-
-    public void LoadMusicRoom()
-    {
-        SceneManager.LoadScene("Music Room");
-    }
-
-    public void LoadStudyHall()
-    {
-        SceneManager.LoadScene("Study Hall");
-    }
-
-    public void LoadHallway()
-    {
-        SceneManager.LoadScene("Hallway");
-    }
 }
